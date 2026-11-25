@@ -1315,3 +1315,67 @@ p, li, .fix-line span, blockquote{ text-wrap:pretty; }
 .industry-link:hover{ border-color:var(--blue-dim-2); color:var(--blue); box-shadow:var(--shadow); }
 .industry-link:hover svg{ transform:translateX(3px); }
 @media (max-width:560px){ .industry-row{ flex-direction:column; align-items:stretch; text-align:center; } .industry-link{ justify-content:center; white-space:normal; } }
+
+/* ---------- Homepage: compact layout ----------
+   The first page keeps only the essentials, packed tighter so it reads
+   in a few screens instead of many. */
+.home main > section:not(.hero):not(.trust-strip){ padding:88px 0; }
+@media (max-width:720px){ .home main > section:not(.hero):not(.trust-strip){ padding:60px 0; } }
+.home .hero{ padding-bottom:56px; }
+.home .trust-strip{ padding-bottom:56px; }
+.home .section-head{ margin-bottom:40px; }
+.home .split-head{ margin-bottom:40px; }
+.home .proof-band{ margin-bottom:80px; }
+@media (max-width:720px){ .home .proof-band{ margin-bottom:56px; } }
+
+/* Leak to fix: four cards in one row on wide screens */
+.home .fix-grid{ grid-template-columns:repeat(4,1fr); gap:16px; }
+@media (max-width:1100px){ .home .fix-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .home .fix-grid{ grid-template-columns:1fr; } }
+.home .fix-card{ padding:6px; border-radius:22px; }
+.home .fix-card .photo-frame{ aspect-ratio:4/3; border-radius:17px; }
+.home .fix-body{ padding:16px 12px 14px; }
+.home .fix-body h3{ font-size:17px; margin-bottom:12px; }
+.home .fix-line{ grid-template-columns:40px 1fr; gap:10px; font-size:13.5px; line-height:1.5; margin-bottom:8px; }
+.home .fix-line b{ font-size:9.5px; }
+
+/* Services: a light list instead of big cards */
+.home #services .grid{ gap:28px 36px; }
+.home #services .card{
+  display:grid; grid-template-columns:44px 1fr; column-gap:16px; align-items:start;
+  padding:0; background:none; border:0; box-shadow:none;
+}
+.home #services .card .icon{ grid-row:span 2; width:44px; height:44px; margin:0; border-radius:14px; }
+.home #services .card h3{ font-size:17px; margin:2px 0 4px; }
+.home #services .card p{ font-size:14.5px; }
+.home .industry-row{ margin-top:40px; }
+
+/* Process: tighter step cards */
+.home .steps-row li{ padding:20px 18px; }
+.home .steps-row .step-num{ margin-bottom:12px; }
+
+/* FAQ: two columns of folded questions */
+.home .faq-list{ max-width:none; display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+@media (max-width:860px){ .home .faq-list{ grid-template-columns:1fr; } }
+.home .faq-item summary{ font-size:16.5px; padding:18px 18px 18px 22px; }
+.home .faq-item p{ padding:0 22px 20px; font-size:15px; }
+
+.home .cta-band{ padding:clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px); }
+.home h2{ font-size:clamp(1.9rem, 1.2rem + 2vw, 2.75rem); }
+.home .split-head .section-head{ max-width:860px; }
+.home .split-head{ align-items:flex-end; }
+
+/* Phones: photo cards and steps become swipeable rows */
+@media (max-width:720px){
+  .home .fix-grid, .home .steps-row{
+    display:flex; overflow-x:auto; gap:12px;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    margin:0 -18px; padding:4px 18px 14px; scroll-padding:0 18px;
+    scrollbar-width:none;
+  }
+  .home .fix-grid::-webkit-scrollbar, .home .steps-row::-webkit-scrollbar{ display:none; }
+  .home .fix-card{ flex:0 0 82%; scroll-snap-align:start; }
+  .home .steps-row li{ flex:0 0 72%; scroll-snap-align:start; grid-column:auto !important; }
+  .home .proof-item strong{ font-size:1.7rem; }
+  .home .hero-lead{ font-size:16.5px; }
+}
