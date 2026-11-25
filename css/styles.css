@@ -1377,3 +1377,67 @@ p, li, .fix-line span, blockquote{ text-wrap:pretty; }
   .home .proof-item strong{ font-size:1.7rem; }
   .home .hero-lead{ font-size:16.5px; }
 }
+
+/* ---------- Original brand colour scheme ----------
+   Restores the site's original colour treatment on top of the new layout:
+   light blue tinted openings, alternating white and soft sky sections,
+   one navy feature band per page, a navy footer and a solid brand-blue
+   call to action. */
+:root{ --tint-blue:#eaf1ff; --tint-sky:#e6f3ff; }
+.hero, .page-hero, .article-hero{
+  background:
+    radial-gradient(60% 60% at 50% 0%, rgba(37,99,235,.12), transparent 70%),
+    linear-gradient(180deg, var(--tint-blue) 0%, #f3f7ff 100%);
+}
+.hero::after, .page-hero::after{ background:radial-gradient(circle, rgba(88,166,255,.22), transparent 65%); }
+.trust-strip{ background:#f3f7ff; }
+main > section:not(.hero):not(.page-hero):not(.article-hero):not(.trust-strip):not(#cta){ background:#ffffff; }
+main > section:not(.hero):not(.page-hero):not(.article-hero):not(.trust-strip):not(#cta):nth-of-type(even){ background:var(--tint-sky); }
+main > section#cta{ background:#ffffff; }
+
+/* Navy feature band and footer */
+#values, #architecture, #guardrails, #approach, #retainers, .site-footer{
+  --ink:#ffffff; --ink-2:#c6d2e3; --ink-3:#93a4bd;
+  --line:rgba(255,255,255,.12);
+  --paper:rgba(255,255,255,.06);
+  --surface:#1a2330; --bg:#131a24;
+  --blue:#6ea8ff; --blue-dim:rgba(110,168,255,.14); --blue-dim-2:rgba(110,168,255,.30);
+  --shadow-sm:none; --shadow:0 24px 48px -28px rgba(0,0,0,.6);
+  color:var(--ink);
+}
+#values, #architecture, #guardrails, #approach, #retainers{
+  background:linear-gradient(160deg, #131a24, #0d1117) !important;
+}
+.site-footer{ background:#0d1117; border-top:0; }
+:is(#values, #architecture, #guardrails, #approach, #retainers, .site-footer) .eyebrow{
+  background:rgba(255,255,255,.06); color:var(--ink-2); border-color:var(--line); box-shadow:none;
+}
+:is(#values, #architecture, #guardrails, #approach, #retainers, .site-footer) .btn-ghost{
+  background:transparent; color:#fff; border-color:rgba(255,255,255,.25); box-shadow:none;
+}
+:is(#values, #architecture, #guardrails, #approach, #retainers, .site-footer) .btn-ghost:hover{ border-color:#6ea8ff; }
+:is(#values, #architecture, #guardrails, #approach, #retainers) .card:hover{ border-color:var(--blue-dim-2); }
+.site-footer .footer-newsletter{ background:#131a24; border-color:var(--line); }
+.site-footer .newsletter-form input{ background:#1a2330; color:#fff; border-color:var(--line); }
+.site-footer .social-icon{ background:transparent; }
+.site-footer .footer-col a:hover{ color:#fff; }
+
+/* Solid brand-blue call to action */
+.cta-band{
+  background:linear-gradient(135deg, #2f6fea, #1d4fc4);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 30px 60px -24px rgba(29,79,196,.45);
+}
+.cta-band::before{
+  background-image:radial-gradient(50% 90% at 50% 0%, rgba(255,255,255,.16), transparent 70%);
+  -webkit-mask-image:none; mask-image:none;
+}
+.cta-band h2{ color:#fff; }
+.cta-band p{ color:rgba(255,255,255,.85); }
+.cta-band .eyebrow{ color:#2563eb; background:#fff; border-color:#fff; box-shadow:none; }
+.cta-band .btn-primary{ background:#fff; color:#2563eb; box-shadow:0 8px 20px -8px rgba(0,0,0,.25); }
+.cta-band .btn-ghost{ background:transparent; color:#fff; border-color:rgba(255,255,255,.4); box-shadow:none; }
+.cta-band .btn-ghost:hover{ border-color:#fff; background:rgba(255,255,255,.12); }
+
+/* Founder quote and article call-outs in the soft brand tint */
+.quote-card, .article-cta{ background:linear-gradient(160deg, rgba(37,99,235,.07), rgba(255,255,255,.9)); border-color:rgba(37,99,235,.18); }
