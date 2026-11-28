@@ -1441,3 +1441,42 @@ main > section#cta{ background:#ffffff; }
 
 /* Founder quote and article call-outs in the soft brand tint */
 .quote-card, .article-cta{ background:linear-gradient(160deg, rgba(37,99,235,.07), rgba(255,255,255,.9)); border-color:rgba(37,99,235,.18); }
+
+/* ---------- Site sweep fixes (2026-11-28) ----------
+   Calmer, consistent type scale (closer to HubSpot's proportions), one
+   heading size per level on every page, and layout bug fixes. */
+h1, .hero h1{ font-size:clamp(2.1rem, 1.4rem + 2.3vw, 3.5rem); font-weight:600; line-height:1.08; letter-spacing:-.035em; }
+.page-hero h1{ font-size:clamp(2rem, 1.4rem + 2vw, 3.25rem); max-width:22ch; }
+.article-hero h1{ font-size:clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem); }
+h2, .home h2{ font-size:clamp(1.6rem, 1.15rem + 1.4vw, 2.5rem); font-weight:600; line-height:1.12; letter-spacing:-.03em; }
+.cta-band h2{ font-size:clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem); }
+.article-body h2{ font-size:clamp(1.4rem, 1.15rem + .8vw, 1.85rem); }
+h3, .card h3{ font-size:18px; line-height:1.3; }
+.hero-lead, .page-hero p, .section-head p{ font-size:17.5px; }
+.quote-card p{ font-size:clamp(1.2rem, 1rem + .8vw, 1.6rem); }
+.proof-item strong{ font-size:clamp(1.6rem, 1.2rem + 1.1vw, 2.25rem); }
+.pricing-card .plan-price{ font-size:clamp(26px, 2.4vw, 34px); }
+
+/* Blue CTA: the soft highlight was tiling into a dot pattern */
+.cta-band::before{ background-size:100% 100%; background-repeat:no-repeat; }
+
+/* Form fields always fill their column */
+.form-field input, .form-field select, .form-field textarea{ width:100%; }
+
+/* Homepage: one photo beside the four leaks (text-led, HubSpot style) */
+.feature-row{ display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:56px; align-items:center; }
+.feature-row > *{ min-width:0; }
+.feature-row .photo-frame{ aspect-ratio:4/5; }
+.feature-row .section-head{ margin-bottom:28px; }
+.leak-list{ display:grid; gap:0; border-top:1px solid var(--line); }
+.leak-list li{ padding:18px 0; border-bottom:1px solid var(--line); }
+.leak-list h3{ font-size:17px; margin-bottom:10px; }
+.leak-list .fix-line{ grid-template-columns:44px 1fr; font-size:14.5px; margin-bottom:6px; }
+.leak-list .fix-line b{ font-size:9.5px; }
+@media (max-width:960px){
+  .feature-row{ grid-template-columns:1fr; gap:32px; }
+  .feature-row .photo-frame{ aspect-ratio:3/2; order:2; }
+}
+.split-head .section-head{ max-width:720px; }
+.split-head .section-head p{ margin-bottom:0; }
+.home #services .split-head{ margin-bottom:36px; }

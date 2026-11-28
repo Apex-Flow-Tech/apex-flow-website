@@ -68,9 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Keep short phrases (five words or fewer) on one line. If one would wrap,
-  // it is set to stay on a single line, shrinking the text slightly when
-  // needed. If it still cannot fit, it is left to wrap normally.
+  // Keep short phrases (five words or fewer) on one line when they fit at
+  // their normal size. Text is never shrunk, so sizes stay consistent; a
+  // phrase that cannot fit is left to wrap normally.
   const keepShortLines = () => {
     document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, main strong, main .hero-meta-item span, main .lp-stat span').forEach((el) => {
       if (el.closest('.crm-win') || !el.offsetParent) return;
@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const pageWidth = document.documentElement.scrollWidth;
       el.classList.add('keep-line');
       const base = parseFloat(getComputedStyle(el).fontSize);
-      for (let scale = 1; scale >= 0.84; scale -= 0.04) {
+      for (let scale = 1; scale >= 1; scale -= 0.04) {
         el.style.fontSize = scale === 1 ? '' : (base * scale) + 'px';
         const now = holder.getBoundingClientRect();
         const r = el.getBoundingClientRect();
