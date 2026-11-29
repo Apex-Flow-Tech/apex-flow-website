@@ -1958,3 +1958,6 @@ html.is-scrolled .site-header .brand-word{ max-width:0; opacity:0; }
 .photo-split > .section-head{ max-width:720px; }
 .photo-split > .photo-frame, .photo-split > figure{ width:100%; max-width:960px; aspect-ratio:16/9; }
 .page-hero .legal-updated{ margin:0 auto; }
+/* Homepage headline: smaller on desktop, much smaller on phones */
+.home .hero h1{ font-size:clamp(1.6rem, 1rem + 1.75vw, 2.5rem); line-height:1.15; max-width:24ch; }
+@media (max-width:640px){ .home .hero h1{ font-size:1.6rem; line-height:1.2; } }
