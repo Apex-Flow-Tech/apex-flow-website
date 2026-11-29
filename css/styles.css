@@ -1793,3 +1793,61 @@ html.cur-usd [data-ngn]{ display:none; }
 .discount-list li{ padding-left:16px; border-left:3px solid var(--sky); }
 .discount-list strong{ color:#fff; }
 .discount-list span{ color:rgba(255,255,255,.75); }
+
+/* ---------- Story cards (blog and case studies), HubSpot style ----------
+   Tall photo cards with the title over the image. On hover or keyboard
+   focus a card widens, its photo starts a slow pan and zoom, and the
+   summary slides up; clicking opens the full post. On phones each card
+   is a full-width 4:5 portrait with the summary always shown. */
+.story-row{ display:flex !important; flex-wrap:wrap; gap:16px; }
+.story-row > .post-card{
+  position:relative; display:block; overflow:hidden; isolation:isolate;
+  flex:1 1 20%; min-width:0; height:clamp(440px, 38vw, 560px);
+  border:0; border-radius:16px; background:#0d1117; box-shadow:none;
+  transition:flex-grow .55s cubic-bezier(.3,.7,.2,1), box-shadow .3s ease;
+  translate:none !important; grid-column:auto !important;
+}
+.story-row > .post-card:hover, .story-row > .post-card:focus-visible{ flex-grow:2.2; box-shadow:0 24px 48px -24px rgba(13,17,23,.55); }
+.story-row > .post-card .post-card-art{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
+  transform:scale(1.02); transition:transform 7s cubic-bezier(.2,.6,.3,1);
+}
+.story-row > .post-card:hover .post-card-art, .story-row > .post-card:focus-visible .post-card-art{ transform:scale(1.14) translate3d(-2.5%, -2%, 0); }
+.story-row > .post-card::after{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(to top, rgba(13,17,23,.92) 0%, rgba(13,17,23,.55) 38%, rgba(13,17,23,0) 68%);
+}
+.story-row > .post-card .post-card-body{
+  position:absolute; left:0; right:0; bottom:0; padding:28px 26px 26px; background:none; flex:none;
+}
+.story-row > .post-card .post-meta{ color:rgba(255,255,255,.8); margin-bottom:12px; }
+.story-row > .post-card .post-meta span:first-child{ color:#fff; }
+.story-row > .post-card .post-meta .tag-pill{ background:#58a6ff; color:#0d1117; }
+.story-row > .post-card h3{ color:#fff; font-size:clamp(20px, 1.6vw, 24px); font-weight:600; line-height:1.25; letter-spacing:-.015em; margin:0; }
+.story-row > .post-card p, .story-row > .post-card .read-more{
+  max-height:0; opacity:0; overflow:hidden; margin:0;
+  transition:max-height .5s ease, opacity .35s ease, margin .5s ease;
+}
+.story-row > .post-card p{ color:rgba(255,255,255,.85); font-size:15px; line-height:1.5; }
+.story-row > .post-card .read-more{ color:#fff; display:inline-flex; }
+.story-row > .post-card .read-more svg{ color:#58a6ff; }
+.story-row > .post-card:hover p, .story-row > .post-card:focus-visible p{ max-height:9em; opacity:1; margin-top:12px; }
+.story-row > .post-card:hover .read-more, .story-row > .post-card:focus-visible .read-more{ max-height:2em; opacity:1; margin-top:14px; }
+.story-row > .post-card:focus-visible{ outline:3px solid #58a6ff; outline-offset:3px; }
+
+/* Touch screens and phones: full-width portrait cards, text always visible */
+@media (hover:none), (max-width:720px){
+  .story-row > .post-card p{ max-height:9em; opacity:1; margin-top:10px; }
+  .story-row > .post-card .read-more{ max-height:2em; opacity:1; margin-top:12px; }
+}
+@media (max-width:720px){
+  .story-row{ flex-direction:column; }
+  .story-row > .post-card{ flex:none; width:100%; height:auto; aspect-ratio:4/5; }
+}
+@media (min-width:721px) and (max-width:1040px){
+  .story-row > .post-card{ flex-basis:40%; }
+}
+@media (prefers-reduced-motion: reduce){
+  .story-row > .post-card, .story-row > .post-card .post-card-art, .story-row > .post-card p, .story-row > .post-card .read-more{ transition:none; }
+  .story-row > .post-card:hover .post-card-art{ transform:scale(1.02); }
+}
