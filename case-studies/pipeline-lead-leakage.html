@@ -15,8 +15,8 @@
 <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/styles.css?v=20261129a">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css?v=20261129c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,16 +42,55 @@
       <span class="brand-mark"><img src="../assets/brand/mark-transparent.png" alt="Apex Flow mark"></span>
       <span class="brand-word">Apex Flow</span>
     </a>
-    <nav class="nav-links">
-      <a href="../index.html#services">Services</a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="nav-item has-menu">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-services">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="mega" id="menu-services">
+          <div class="mega-col">
+            <h4>What we build</h4>
+            <a href="../index.html#services"><strong>CRM architecture &amp; setup</strong><span>The right platform, licences and user roles.</span></a>
+            <a href="../index.html#services"><strong>Lead capture &amp; routing</strong><span>Every enquiry in one queue, assigned automatically.</span></a>
+            <a href="../index.html#services"><strong>Pipeline &amp; approvals</strong><span>Sales stages that match how you sell.</span></a>
+            <a href="../index.html#services"><strong>Reporting &amp; dashboards</strong><span>See what is converting and what revenue is coming.</span></a>
+          </div>
+          <div class="mega-col">
+            <h4>Industries</h4>
+            <a href="../real-estate.html"><strong>Real estate</strong><span>For developers and agencies selling property.</span></a>
+            <a href="../financial-services.html"><strong>Financial services</strong><span>For investment firms and relationship managers.</span></a>
+            <h4>Support</h4>
+            <a href="../pricing.html"><strong>Retainers</strong><span>Monthly health checks and fast support.</span></a>
+          </div>
+          <div class="mega-col mega-feature">
+            <h4>Not sure where to start?</h4>
+            <p>Book a free 30-minute Clarity Session. We map how your enquiries flow and show you where they leak.</p>
+            <a class="btn btn-primary" href="../clarity-session.html">Book a free Clarity Session</a>
+          </div>
+        </div>
+      </div>
       <a href="../process.html">How We Work</a>
       <a href="../pricing.html">Pricing</a>
       <a href="../case-studies.html" class="active">Case Studies</a>
-      <a href="../blog.html">Blog</a>
-      <a href="../about.html">About</a>
+      <div class="nav-item has-menu">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-resources">Resources <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="mega" id="menu-resources">
+          <div class="mega-col">
+            <h4>Learn</h4>
+            <a href="../blog.html"><strong>Blog</strong><span>Guides on choosing and running a CRM.</span></a>
+            <a href="../case-studies.html"><strong>Case studies</strong><span>How we fixed real pipelines.</span></a>
+            <a href="../toolkit.html"><strong>Free toolkit</strong><span>Follow-up templates and a pipeline tracker.</span></a>
+          </div>
+          <div class="mega-col">
+            <h4>Company</h4>
+            <a href="../about.html"><strong>About us</strong><span>Who we are and what we stand for.</span></a>
+            <a href="../careers.html"><strong>Careers</strong><span>Open roles at Apex Flow.</span></a>
+            <a href="../contact.html"><strong>Contact</strong><span>Talk to the person who will build your system.</span></a>
+          </div>
+        </div>
+      </div>
       <a href="../contact.html" class="nav-link-cta btn btn-primary">Book a Strategy Call</a>
     </nav>
     <div class="nav-cta">
+      <a href="../clarity-session.html" class="btn btn-ghost">Free Clarity Session</a>
       <a href="../contact.html" class="btn btn-primary">Book a Strategy Call</a>
       <button class="nav-toggle" aria-label="Toggle menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -164,7 +203,7 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="../js/main.js?v=20261128a"></script>
+<script src="../js/main.js?v=20261129c"></script>
 <script src="../js/motion.js?v=20260901"></script>
 </body>
 </html>

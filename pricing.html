@@ -16,8 +16,8 @@
 <link rel="icon" type="image/png" href="assets/brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261129a">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=20261129c">
 </head>
 <body>
 
@@ -27,16 +27,55 @@
       <span class="brand-mark"><img src="assets/brand/mark-transparent.png" alt="Apex Flow mark"></span>
       <span class="brand-word">Apex Flow</span>
     </a>
-    <nav class="nav-links">
-      <a href="index.html#services">Services</a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="nav-item has-menu">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-services">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="mega" id="menu-services">
+          <div class="mega-col">
+            <h4>What we build</h4>
+            <a href="index.html#services"><strong>CRM architecture &amp; setup</strong><span>The right platform, licences and user roles.</span></a>
+            <a href="index.html#services"><strong>Lead capture &amp; routing</strong><span>Every enquiry in one queue, assigned automatically.</span></a>
+            <a href="index.html#services"><strong>Pipeline &amp; approvals</strong><span>Sales stages that match how you sell.</span></a>
+            <a href="index.html#services"><strong>Reporting &amp; dashboards</strong><span>See what is converting and what revenue is coming.</span></a>
+          </div>
+          <div class="mega-col">
+            <h4>Industries</h4>
+            <a href="real-estate.html"><strong>Real estate</strong><span>For developers and agencies selling property.</span></a>
+            <a href="financial-services.html"><strong>Financial services</strong><span>For investment firms and relationship managers.</span></a>
+            <h4>Support</h4>
+            <a href="pricing.html"><strong>Retainers</strong><span>Monthly health checks and fast support.</span></a>
+          </div>
+          <div class="mega-col mega-feature">
+            <h4>Not sure where to start?</h4>
+            <p>Book a free 30-minute Clarity Session. We map how your enquiries flow and show you where they leak.</p>
+            <a class="btn btn-primary" href="clarity-session.html">Book a free Clarity Session</a>
+          </div>
+        </div>
+      </div>
       <a href="process.html">How We Work</a>
       <a href="pricing.html" class="active">Pricing</a>
       <a href="case-studies.html">Case Studies</a>
-      <a href="blog.html">Blog</a>
-      <a href="about.html">About</a>
-          <a href="contact.html" class="nav-link-cta btn btn-primary">Book a Strategy Call</a>
+      <div class="nav-item has-menu">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-resources">Resources <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="mega" id="menu-resources">
+          <div class="mega-col">
+            <h4>Learn</h4>
+            <a href="blog.html"><strong>Blog</strong><span>Guides on choosing and running a CRM.</span></a>
+            <a href="case-studies.html"><strong>Case studies</strong><span>How we fixed real pipelines.</span></a>
+            <a href="toolkit.html"><strong>Free toolkit</strong><span>Follow-up templates and a pipeline tracker.</span></a>
+          </div>
+          <div class="mega-col">
+            <h4>Company</h4>
+            <a href="about.html"><strong>About us</strong><span>Who we are and what we stand for.</span></a>
+            <a href="careers.html"><strong>Careers</strong><span>Open roles at Apex Flow.</span></a>
+            <a href="contact.html"><strong>Contact</strong><span>Talk to the person who will build your system.</span></a>
+          </div>
+        </div>
+      </div>
+      <a href="contact.html" class="nav-link-cta btn btn-primary">Book a Strategy Call</a>
     </nav>
     <div class="nav-cta">
+      <a href="clarity-session.html" class="btn btn-ghost">Free Clarity Session</a>
       <a href="contact.html" class="btn btn-primary">Book a Strategy Call</a>
       <button class="nav-toggle" aria-label="Toggle menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -57,64 +96,59 @@
     </div>
   </section>
 
-  <section id="launch-sprint" style="padding-top:64px;">
+  <section id="plans">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">One-Time Build</span>
-        <h2>Launch Sprint</h2>
-        <p>Your full CRM implementation, from platform choice and setup to data migration, training and handover, in one fixed-scope project.</p>
+      <div class="section-head center">
+        <span class="eyebrow">Plans</span>
+        <h2>Start with a build, then keep it healthy.</h2>
+        <p>A one-time Launch Sprint gets your CRM live. A monthly retainer keeps it working as you grow. Every plan is quoted for your team, whichever platform you choose.</p>
       </div>
-      <div class="pricing-card featured">
-        <span class="badge">Most Common Starting Point</span>
-        <div class="plan-name">Launch Sprint</div>
-        <div class="plan-price">Custom Quote <span>/ one-time</span></div>
-        <p class="plan-desc">Scoped to your team size, processes and platform. Priced in naira for Nigeria-based clients. Book a strategy call for an exact quote.</p>
-        <ul class="plan-features">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Platform recommendation, licences and user roles</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Enquiry capture from every channel, with automatic assignment</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Sales stages built around how you sell</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Approvals and sign-off on every deal</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Automatic handover to delivery when a deal is won</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Full data migration and deduplication</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Sales, source and revenue dashboards</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Team training and formal handover</li>
-        </ul>
-        <a href="contact.html" class="btn btn-primary btn-block">Book a Strategy Call</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="retainers">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Monthly Retainer</span>
-        <h2>Keep the system healthy after launch.</h2>
-        <p>Once you're live, we keep automations working, data clean and support fast. Choose the level of cover your team needs.</p>
-      </div>
-      <div class="grid grid-2">
-        <div class="pricing-card">
-          <div class="plan-name">Core Retainer</div>
-          <div class="plan-price">Custom Quote <span>/ month</span></div>
+      <div class="plan-grid">
+        <div class="pricing-card plan featured" id="launch-sprint">
+          <h3 class="plan-title">Launch Sprint</h3>
+          <span class="badge">Most common starting point</span>
+          <p class="plan-for">One-time CRM build</p>
+          <div class="plan-price">Custom quote <span>/ one-time</span></div>
+          <a href="contact.html" class="btn btn-primary btn-block">Book a Strategy Call</a>
+          <p class="plan-desc">Scoped to your team size, processes and platform. Priced in naira for Nigeria-based clients.</p>
+          <h4 class="plan-includes">Launch Sprint includes:</h4>
+          <ul class="plan-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Platform recommendation, licences and user roles</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Enquiry capture from every channel, with automatic assignment</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Sales stages built around how you sell</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Approvals and sign-off on every deal</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Automatic handover to delivery when a deal is won</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Full data migration and deduplication</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Sales, source and revenue dashboards</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Team training and formal handover</li>
+          </ul>
+        </div>
+        <div class="pricing-card plan" id="core-retainer">
+          <h3 class="plan-title">Core Retainer</h3>
+          <p class="plan-for">For a stable system that needs regular care</p>
+          <div class="plan-price">Custom quote <span>/ month</span></div>
+          <a href="contact.html" class="btn btn-primary btn-block">Get a Quote</a>
           <p class="plan-desc">For a system that's stable and just needs regular maintenance.</p>
+          <h4 class="plan-includes">Core Retainer includes:</h4>
           <ul class="plan-features">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Monthly system health check</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Workflow &amp; automation audit</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Data deduplication &amp; integrity check</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>24-hour support ticket SLA</li>
           </ul>
-          <a href="contact.html" class="btn btn-ghost btn-block">Get a Quote</a>
         </div>
-        <div class="pricing-card">
-          <div class="plan-name">Priority Retainer</div>
-          <div class="plan-price">Custom Quote <span>/ month</span></div>
+        <div class="pricing-card plan">
+          <h3 class="plan-title">Priority Retainer</h3>
+          <p class="plan-for">For growing teams adding new automations</p>
+          <div class="plan-price">Custom quote <span>/ month</span></div>
+          <a href="contact.html" class="btn btn-primary btn-block">Get a Quote</a>
           <p class="plan-desc">For growing teams shipping new automations and reporting regularly.</p>
+          <h4 class="plan-includes">Everything in Core, plus:</h4>
           <ul class="plan-features">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Everything in Core Retainer</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Regular dashboard and reporting reviews</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>New automations and features as you grow</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Direct line to your lead consultant</li>
           </ul>
-          <a href="contact.html" class="btn btn-ghost btn-block">Get a Quote</a>
         </div>
       </div>
     </div>
@@ -266,7 +300,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://www.google.com/recaptcha/api.js"></script>
-<script src="js/main.js?v=20261128a"></script>
+<script src="js/main.js?v=20261129c"></script>
 <script src="js/motion.js?v=20260901"></script>
 </body>
 </html>
