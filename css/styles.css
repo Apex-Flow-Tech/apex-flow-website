@@ -1480,3 +1480,50 @@ h3, .card h3{ font-size:18px; line-height:1.3; }
 .split-head .section-head{ max-width:720px; }
 .split-head .section-head p{ margin-bottom:0; }
 .home #services .split-head{ margin-bottom:36px; }
+
+/* ---------- How We Work page: five stages ----------
+   The separate number timeline could not stay aligned with the cards at
+   every width, so each card now carries its own stage number and the
+   grid has one clear layout per screen size. */
+.process-timeline{ display:none !important; }
+.process-grid{
+  counter-reset:stage;
+  grid-template-columns:repeat(5, minmax(0,1fr)) !important;
+  gap:16px; border-top:0; padding-top:0;
+}
+.process-grid > *{ grid-column:auto !important; }
+.process-card{
+  counter-increment:stage;
+  background:#fff; border:1px solid var(--line); border-radius:22px;
+  padding:24px 22px; box-shadow:var(--shadow-sm);
+  display:flex; flex-direction:column;
+}
+.process-card::before{
+  content:"Stage " counter(stage, decimal-leading-zero);
+  align-self:flex-start;
+  font-size:12px; font-weight:600; color:var(--blue);
+  background:var(--blue-dim); border-radius:999px; padding:4px 10px; margin-bottom:18px;
+}
+.process-card .icon-badge{ width:48px; height:48px; margin-bottom:16px; }
+.process-card h3{ font-size:17px; margin-bottom:6px; }
+.process-card .subhead{
+  text-transform:none; letter-spacing:0; font-size:14px; font-weight:600;
+  color:var(--ink); line-height:1.45; margin-bottom:14px;
+}
+.process-card .check-list li{ font-size:14px; }
+/* Medium screens: one stage per row, list beside the title */
+@media (max-width:1100px){
+  .process-grid{ grid-template-columns:1fr !important; gap:14px; }
+  .process-card{
+    display:grid; grid-template-columns:56px minmax(0,1fr) minmax(0,1.2fr);
+    column-gap:20px; align-items:start; padding:24px;
+  }
+  .process-card::before{ grid-column:1 / -1; }
+  .process-card .icon-badge{ grid-row:span 3; margin:0; }
+  .process-card h3, .process-card .subhead{ grid-column:2; }
+  .process-card .check-list{ grid-column:3; grid-row:2 / span 3; }
+}
+@media (max-width:640px){
+  .process-card{ display:flex; padding:22px 20px; }
+}
+@media (max-width:1100px){ .process-card::before{ justify-self:start; margin-bottom:14px; } }
