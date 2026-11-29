@@ -1953,3 +1953,8 @@ html.is-scrolled .site-header .brand-word{ max-width:0; opacity:0; }
 /* Pricing switch, CTA and legal pages already centre; keep the legal body left */
 .legal-body, .article-body{ text-align:left; }
 .home .split-head{ align-items:center; }
+/* Centring fixes: heading-beside-photo blocks stack, legal date centred */
+.photo-split{ grid-template-columns:1fr !important; justify-items:center; gap:32px; }
+.photo-split > .section-head{ max-width:720px; }
+.photo-split > .photo-frame, .photo-split > figure{ width:100%; max-width:960px; aspect-ratio:16/9; }
+.page-hero .legal-updated{ margin:0 auto; }
