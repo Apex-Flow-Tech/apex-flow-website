@@ -27,6 +27,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   }
 
+  // Header: hide the "Apex Flow" wordmark once the page scrolls down,
+  // leaving the logo mark; it comes back as soon as the visitor is at the top.
+  const onScrollBrand = () => document.documentElement.classList.toggle('is-scrolled', window.scrollY > 24);
+  onScrollBrand();
+  window.addEventListener('scroll', onScrollBrand, { passive: true });
+
+  // Story cards (HubSpot style): in each row one card is open wide and the
+  // others are narrow. Pointing at or tabbing to a card opens it and
+  // shrinks the one that was open. Rows are worked out from the layout,
+  // so wrapped rows on the blog each keep their own open card.
+  document.querySelectorAll('.story-row').forEach((row) => {
+    const cards = Array.from(row.querySelectorAll('.post-card'));
+    row.classList.add('story-js');
+    const rowOf = (card) => cards.filter((c) => c.offsetTop === card.offsetTop);
+    const open = (card) => { rowOf(card).forEach((c) => c.classList.toggle('is-active', c === card)); };
+    const reset = () => {
+      cards.forEach((c) => c.classList.remove('is-active'));
+      const seen = new Set();
+      cards.forEach((c) => { if (!seen.has(c.offsetTop)) { seen.add(c.offsetTop); c.classList.add('is-active'); } });
+    };
+    cards.forEach((c) => {
+      c.addEventListener('mouseenter', () => open(c));
+      c.addEventListener('focus', () => open(c));
+    });
+    reset();
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(reset, 200); });
+  });
+
   // Drop-down menus (Services, Resources): open on click, close on a click
   // outside, on Escape, or when another menu opens.
   const menuItems = Array.from(document.querySelectorAll('.nav-item.has-menu'));

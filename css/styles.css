@@ -1851,3 +1851,34 @@ html.cur-usd [data-ngn]{ display:none; }
   .story-row > .post-card, .story-row > .post-card .post-card-art, .story-row > .post-card p, .story-row > .post-card .read-more{ transition:none; }
   .story-row > .post-card:hover .post-card-art{ transform:scale(1.02); }
 }
+
+/* Story cards with script: one open card per row (widest, summary shown,
+   photo moving); the rest stay narrow until pointed at. */
+.story-row.story-js > .post-card:hover, .story-row.story-js > .post-card:focus-visible{ flex-grow:1; box-shadow:none; }
+.story-row.story-js > .post-card:hover .post-card-art{ transform:scale(1.02); }
+.story-row.story-js > .post-card:hover p, .story-row.story-js > .post-card:hover .read-more{ max-height:0; opacity:0; margin-top:0; }
+.story-row.story-js > .post-card.is-active{ flex-grow:2.6; box-shadow:0 24px 48px -24px rgba(13,17,23,.55); }
+.story-row.story-js > .post-card.is-active .post-card-art{ transform:scale(1.14) translate3d(-2.5%, -2%, 0); }
+.story-row.story-js > .post-card.is-active p{ max-height:9em; opacity:1; margin-top:12px; }
+.story-row.story-js > .post-card.is-active .read-more{ max-height:2em; opacity:1; margin-top:14px; }
+.story-row.story-js > .post-card:not(.is-active) h3{ font-size:clamp(18px, 1.35vw, 21px); }
+@media (hover:none), (max-width:720px){
+  .story-row.story-js > .post-card p{ max-height:9em; opacity:1; margin-top:10px; }
+  .story-row.story-js > .post-card .read-more{ max-height:2em; opacity:1; margin-top:12px; }
+}
+
+/* Header wordmark hides on scroll, logo mark stays */
+.site-header .brand{ transition:gap .3s ease; }
+.site-header .brand-word{ display:inline-block; max-width:200px; overflow:hidden; transition:max-width .35s ease, opacity .25s ease; }
+html.is-scrolled .site-header .brand{ gap:0; }
+html.is-scrolled .site-header .brand-word{ max-width:0; opacity:0; }
+@media (prefers-reduced-motion: reduce){ .site-header .brand, .site-header .brand-word{ transition:none; } }
+/* Open card takes about half the row: cards share the row from zero width,
+   and a line break element splits the blog into rows of four. */
+.story-row > .post-card{ flex:1 1 0; }
+.story-row > .row-break{ flex-basis:100%; height:0; margin:0; padding:0; }
+.story-row.story-js > .post-card.is-active{ flex-grow:3.2; }
+@media (max-width:720px){ .story-row > .row-break{ display:none; } }
+@media (max-width:720px){
+  .story-row > .post-card, .story-row.story-js > .post-card.is-active{ flex:none; width:100%; height:auto; aspect-ratio:4/5; }
+}
