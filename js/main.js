@@ -7,6 +7,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Pricing currency switch: naira for Nigeria, US dollars elsewhere.
+  // Defaults from the visitor's time zone (no network lookup), remembers
+  // the visitor's own choice, and falls back to naira without script.
+  const curBtns = document.querySelectorAll('.cur-btn');
+  if (curBtns.length) {
+    const setCur = (cur) => {
+      document.documentElement.classList.toggle('cur-usd', cur === 'usd');
+      curBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.cur === cur ? 'true' : 'false'));
+    };
+    let saved = null;
+    try { saved = localStorage.getItem('af-currency'); } catch (e) { saved = null; }
+    let zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { zone = ''; }
+    setCur(saved || (zone === 'Africa/Lagos' || zone === '' ? 'ngn' : 'usd'));
+    curBtns.forEach((b) => b.addEventListener('click', () => {
+      setCur(b.dataset.cur);
+      try { localStorage.setItem('af-currency', b.dataset.cur); } catch (e) { /* private mode */ }
+    }));
+  }
+
   // Drop-down menus (Services, Resources): open on click, close on a click
   // outside, on Escape, or when another menu opens.
   const menuItems = Array.from(document.querySelectorAll('.nav-item.has-menu'));

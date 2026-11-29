@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261129c">
+<link rel="stylesheet" href="css/styles.css?v=20261130a">
 </head>
 <body>
 
@@ -104,14 +104,23 @@
         <h2>Start with a build, then keep it healthy.</h2>
         <p>A one-time Launch Sprint gets your CRM live. A monthly retainer keeps it working as you grow. Every plan is quoted for your team, whichever platform you choose.</p>
       </div>
+      <div class="currency-switch" role="group" aria-label="Show prices for">
+        <button type="button" class="cur-btn" data-cur="ngn" aria-pressed="true">Nigeria (&#8358;)</button>
+        <button type="button" class="cur-btn" data-cur="usd" aria-pressed="false">International (US$)</button>
+      </div>
       <div class="plan-grid">
         <div class="pricing-card plan featured" id="launch-sprint">
           <h3 class="plan-title">Launch Sprint</h3>
           <span class="badge">Most common starting point</span>
           <p class="plan-for">One-time CRM build</p>
-          <div class="plan-price">Custom quote <span>/ one-time</span></div>
+          <div class="plan-price"><small>From</small> <b data-ngn>&#8358;350,000</b><b data-usd>$3,500</b> <span>/ one-time</span></div>
+          <ul class="tier-list" aria-label="Launch Sprint starting prices by team size">
+            <li><span>Up to 5 users</span><strong data-ngn>From &#8358;350,000</strong><strong data-usd>From $3,500</strong></li>
+            <li><span>6 to 15 users</span><strong data-ngn>From &#8358;750,000</strong><strong data-usd>From $7,500</strong></li>
+            <li><span>16 users or more</span><strong>Custom quote</strong></li>
+          </ul>
           <a href="contact.html" class="btn btn-primary btn-block">Book a Strategy Call</a>
-          <p class="plan-desc">Scoped to your team size, processes and platform. Priced in naira for Nigeria-based clients.</p>
+          <p class="plan-desc">Your exact price is fixed in writing after a free strategy call. CRM licences are billed separately by the platform.</p>
           <h4 class="plan-includes">Launch Sprint includes:</h4>
           <ul class="plan-features">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Platform recommendation, licences and user roles</li>
@@ -155,6 +164,41 @@
     </div>
   </section>
 
+  <section id="price-factors">
+    <div class="container">
+      <div class="factor-row">
+        <div>
+          <span class="eyebrow">What Affects Your Price</span>
+          <h2>Your quote starts with team size, then follows your scope.</h2>
+          <p>We price the work your setup actually needs. These are the things that move a Launch Sprint above its starting price.</p>
+          <p class="factor-note">CRM licences from Salesforce, HubSpot, Zoho or Microsoft are paid to the platform directly and are not part of our fee.</p>
+        </div>
+        <ul class="factor-list">
+          <li><strong>Team size</strong><span>How many people will use the CRM every day.</span></li>
+          <li><strong>Channels to connect</strong><span>WhatsApp, Instagram, calls, web forms and email feeding one inbox.</span></li>
+          <li><strong>Data migration</strong><span>How many records you are bringing over, and how messy they are.</span></li>
+          <li><strong>Pipelines and branches</strong><span>One sales process, or several teams, offices or business units.</span></li>
+          <li><strong>Integrations</strong><span>Accounting, e-signature, task tools and other systems to connect.</span></li>
+          <li><strong>Reporting</strong><span>From a simple sales dashboard to leadership reports by source and branch.</span></li>
+          <li><strong>Training</strong><span>Number of sessions and locations, and remote or on-site delivery.</span></li>
+          <li><strong>Timeline</strong><span>A standard one to three week build, or a faster rush delivery.</span></li>
+        </ul>
+      </div>
+      <div class="discount-band">
+        <div class="discount-head">
+          <h3>Ways to pay less</h3>
+          <p>Ask about these on your strategy call. We confirm any discount in your written quote.</p>
+        </div>
+        <ul class="discount-list">
+          <li><strong>Non-profits and NGOs</strong><span>Reduced rates for registered non-profits and donor-funded programmes.</span></li>
+          <li><strong>Build and retainer bundle</strong><span>Money off your Launch Sprint when you sign a 6 or 12 month retainer.</span></li>
+          <li><strong>Pay in full upfront</strong><span>A lower price when the build is paid in one payment instead of milestones.</span></li>
+          <li><strong>Referrals</strong><span>A thank-you discount when an existing client introduces you to us.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="international">
     <div class="container">
       <div class="section-head center">
@@ -187,8 +231,8 @@
       </div>
       <div class="grid grid-2">
         <div class="card">
-          <h3>Why isn't pricing listed as a flat number?</h3>
-          <p>Every implementation depends on your platform, team size, processes and data. A five-person team and a five-hundred-person team need very different setups. A strategy call gets you an exact quote fast.</p>
+          <h3>How is my exact price worked out?</h3>
+          <p>Your Launch Sprint starts from the price for your team size, then moves with your scope: channels, data, pipelines, integrations, reporting, training and timeline. After a free strategy call you get a fixed quote in writing, so the price does not change halfway through.</p>
         </div>
         <div class="card">
           <h3>Can I start with a Launch Sprint and add a retainer later?</h3>
@@ -208,7 +252,7 @@
         </div>
         <div class="card">
           <h3>Is pricing in naira or dollars?</h3>
-          <p>Nigeria-based clients are scoped and invoiced in naira, no dollar-denominated line items, no exchange-rate guessing games on your budget. Clients outside Nigeria are quoted in USD instead.</p>
+          <p>Nigeria-based clients are scoped and invoiced in naira, with no dollar line items and no exchange-rate surprises. Clients outside Nigeria, including the US, UK and Europe, are quoted and invoiced in US dollars. Use the switch above the plans to see the prices for your region.</p>
         </div>
       </div>
     </div>
@@ -301,7 +345,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://www.google.com/recaptcha/api.js"></script>
-<script src="js/main.js?v=20261129c"></script>
+<script src="js/main.js?v=20261130a"></script>
 <script src="js/motion.js?v=20260901"></script>
 </body>
 </html>

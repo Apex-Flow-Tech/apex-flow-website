@@ -7,7 +7,7 @@ Key facts:
 - Platforms: Salesforce (official partner), HubSpot, Zoho CRM, Microsoft Dynamics 365 and other leading CRMs.
 - Industries: B2B teams of any size, with deep experience in real estate developers and agencies, and financial services (investment firms, wealth managers, lenders).
 - Typical timeline: most small and mid-sized teams go live within 1 to 3 weeks.
-- Pricing: scoped per project; Nigeria-based clients are quoted in naira, with setup from 350,000 naira and an optional monthly support retainer.
+- Pricing: by team size and scope. Launch Sprint (up to 5 users) from 350,000 naira in Nigeria or from 3,500 US dollars internationally; 6 to 15 users from 750,000 naira or 7,500 US dollars; 16+ users custom quote. Monthly retainers are custom quotes. Discounts for non-profits, retainer bundles, upfront payment and referrals.
 - International: we deliver remotely to teams worldwide, with quotes in US dollars and working hours on West Africa Time (GMT+1) that overlap the UK and European day and US East Coast mornings.
 - Free offer: a free 30-minute Clarity Session that maps how enquiries flow through a business and recommends the right CRM setup.
 - Founder and CEO: Jeffrey Uwoghiren.
