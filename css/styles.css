@@ -1914,3 +1914,42 @@ html.is-scrolled .site-header .brand-word{ max-width:0; opacity:0; }
 }
 @media (max-width:720px){ .story-row > .post-card .crm-win{ display:none; } }
 @media (min-width:721px){ .story-row.story-js > .post-card:not(.is-active) h3{ font-size:clamp(18px, 1.45vw, 22px); hyphens:manual; } }
+
+/* =====================================================================
+   Centred layout (2026-11-30): headings, intro text, buttons and each
+   page's opening section are centred. Card text, lists, forms, the
+   footer and long article text stay left-aligned for easy reading.
+   ===================================================================== */
+/* Opening sections: text centred, picture or panel below */
+.hero .hero-grid, .page-hero-grid{ grid-template-columns:1fr !important; justify-items:center; text-align:center; gap:48px; }
+.hero .hero-grid > div:first-child, .page-hero-copy{ max-width:820px; }
+.hero h1, .page-hero h1, .article-hero h1{ margin-left:auto; margin-right:auto; max-width:22ch; }
+.hero-lead, .hero .hero-grid > div:first-child > p, .page-hero p, .article-hero .lead{ margin-left:auto; margin-right:auto; }
+.page-hero .container, .article-hero .container{ text-align:center; }
+.hero-actions, .partner-row, .article-hero .post-meta{ justify-content:center; }
+.hero-visual, .hero .hero-grid > .photo-frame{ width:100%; max-width:960px; }
+.hero .photo-frame{ aspect-ratio:16/9 !important; }
+.page-hero-grid .crm-showcase{ width:100%; max-width:600px; min-height:300px; }
+.hero-meta{ text-align:left; width:100%; }
+.hero ul{ display:inline-block; text-align:left; }
+.hero .card, .hero #toolkit-card{ width:100%; max-width:600px; text-align:left; }
+
+/* Section headings centred everywhere */
+.section-head{ margin-left:auto; margin-right:auto; text-align:center; }
+.section-head p{ margin-left:auto; margin-right:auto; max-width:62ch; }
+.split-head{ flex-direction:column; align-items:center; text-align:center; gap:20px; }
+.split-head .section-head{ margin:0 auto; }
+
+/* Two-part rows: heading centred above, content below */
+.factor-row{ grid-template-columns:1fr; gap:32px; }
+.factor-row > div:first-child{ text-align:center; max-width:720px; margin:0 auto; }
+.factor-note{ text-align:left; }
+.discount-band{ grid-template-columns:1fr; }
+.discount-head{ text-align:center; }
+.photo-split .section-head{ text-align:center; }
+.feature-row{ align-items:start; }
+.industry-row{ justify-content:center; }
+
+/* Pricing switch, CTA and legal pages already centre; keep the legal body left */
+.legal-body, .article-body{ text-align:left; }
+.home .split-head{ align-items:center; }
