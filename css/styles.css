@@ -1882,3 +1882,35 @@ html.is-scrolled .site-header .brand-word{ max-width:0; opacity:0; }
 @media (max-width:720px){
   .story-row > .post-card, .story-row.story-js > .post-card.is-active{ flex:none; width:100%; height:auto; aspect-ratio:4/5; }
 }
+
+/* ---------- Story cards v3: equal at rest, one widens on hover ---------- */
+.story-row > .post-card{ height:clamp(480px, 62vh, 680px); }
+.story-row.story-js > .post-card{ flex:1 1 0; box-shadow:none; }
+.story-row.story-js > .post-card .post-card-art{ transform:scale(1.02); }
+.story-row.story-js > .post-card.is-active{ flex-grow:3.6; box-shadow:0 30px 60px -30px rgba(13,17,23,.6); }
+.story-row.story-js > .post-card.is-active .post-card-art{ transform:scale(1.12) translate3d(-2%, -1.5%, 0); }
+.story-row.story-js > .post-card h3, .story-row.story-js > .post-card:not(.is-active) h3{ font-size:clamp(20px, 1.7vw, 26px); }
+/* Desktop: title only; the open card adds its read link (summary stays for phones and search) */
+@media (hover:hover) and (min-width:721px){
+  .story-row.story-js > .post-card p, .story-row.story-js > .post-card.is-active p{ max-height:0; opacity:0; margin:0; }
+  .story-row.story-js > .post-card .read-more{ max-height:0; opacity:0; margin:0; }
+  .story-row.story-js > .post-card.is-active .read-more{ max-height:2em; opacity:1; margin-top:14px; }
+  .story-row.story-js > .post-card .post-meta span:nth-child(n+2){ display:none; }
+  .story-row.story-js > .post-card.is-active .post-meta span:nth-child(n+2){ display:inline; }
+}
+/* The animated CRM panel sits in the open card's top-left corner */
+.story-row > .post-card .crm-win{
+  top:20px; left:20px; right:auto; bottom:auto; z-index:2;
+  width:min(330px, calc(100% - 40px)); transform-origin:top left;
+}
+.story-row > .post-card:not(.is-active) .crm-win{ opacity:0 !important; transition-duration:.15s; }
+@media (max-width:720px){
+  .story-row > .post-card .crm-win{ top:14px; left:14px; width:calc(100% - 28px); }
+  .story-row > .post-card:not(.is-active) .crm-win{ opacity:revert !important; }
+  .story-row > .post-card .crm-win .crm-rows, .story-row > .post-card .crm-win .crm-lane{ display:none; }
+}
+@media (max-width:720px){
+  .story-row.story-js > .post-card, .story-row.story-js > .post-card.is-active{ flex:none; width:100%; height:auto; aspect-ratio:4/5; }
+}
+@media (max-width:720px){ .story-row > .post-card .crm-win{ display:none; } }
+@media (min-width:721px){ .story-row.story-js > .post-card:not(.is-active) h3{ font-size:clamp(18px, 1.45vw, 22px); hyphens:manual; } }

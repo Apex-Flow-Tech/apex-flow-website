@@ -33,26 +33,21 @@ document.addEventListener('DOMContentLoaded', () => {
   onScrollBrand();
   window.addEventListener('scroll', onScrollBrand, { passive: true });
 
-  // Story cards (HubSpot style): in each row one card is open wide and the
-  // others are narrow. Pointing at or tabbing to a card opens it and
-  // shrinks the one that was open. Rows are worked out from the layout,
-  // so wrapped rows on the blog each keep their own open card.
+  // Story cards (HubSpot style): all cards share the row equally at rest.
+  // Pointing at or tabbing to a card widens it, shrinks the others in its
+  // row and plays its CRM panel; leaving the row puts them back. Rows are
+  // worked out from the layout, so the blog's two rows act separately.
   document.querySelectorAll('.story-row').forEach((row) => {
     const cards = Array.from(row.querySelectorAll('.post-card'));
     row.classList.add('story-js');
-    const rowOf = (card) => cards.filter((c) => c.offsetTop === card.offsetTop);
-    const open = (card) => { rowOf(card).forEach((c) => c.classList.toggle('is-active', c === card)); };
-    const reset = () => {
-      cards.forEach((c) => c.classList.remove('is-active'));
-      const seen = new Set();
-      cards.forEach((c) => { if (!seen.has(c.offsetTop)) { seen.add(c.offsetTop); c.classList.add('is-active'); } });
-    };
+    const open = (card) => cards.forEach((c) => c.classList.toggle('is-active', c === card));
+    const clear = () => cards.forEach((c) => c.classList.remove('is-active'));
     cards.forEach((c) => {
       c.addEventListener('mouseenter', () => open(c));
       c.addEventListener('focus', () => open(c));
     });
-    reset();
-    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(reset, 200); });
+    row.addEventListener('mouseleave', clear);
+    row.addEventListener('focusout', (e) => { if (!row.contains(e.relatedTarget)) clear(); });
   });
 
   // Drop-down menus (Services, Resources): open on click, close on a click
