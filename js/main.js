@@ -7,6 +7,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Drop-down menus (Services, Resources): open on click, close on a click
+  // outside, on Escape, or when another menu opens.
+  const menuItems = Array.from(document.querySelectorAll('.nav-item.has-menu'));
+  const closeMenus = (except) => menuItems.forEach((item) => {
+    if (item === except) return;
+    item.classList.remove('open');
+    const b = item.querySelector('.nav-drop'); if (b) b.setAttribute('aria-expanded', 'false');
+  });
+  menuItems.forEach((item) => {
+    const btn = item.querySelector('.nav-drop');
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !item.classList.contains('open');
+      closeMenus(item);
+      item.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav-item.has-menu')) closeMenus(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
+
   const aboutVideo = document.querySelector('#about-values-video');
   if (aboutVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     aboutVideo.pause();
