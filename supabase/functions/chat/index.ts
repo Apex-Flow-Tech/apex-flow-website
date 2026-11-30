@@ -143,9 +143,9 @@ Deno.serve(async (req) => {
       output_config: { effort: "low" },
       // The system prompt is identical on every request, so it is cached.
       cache_control: { type: "ephemeral" },
-      // If the model declines a request, the API retries on a fallback model.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      // If the model declines a request, the API retries on a fallback model
+      // (not offered on Haiku, so it is only sent for other models).
+      ...(MODEL.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }),
       system: SYSTEM_PROMPT,
       messages,
     } as Anthropic.Beta.MessageCreateParamsNonStreaming);
