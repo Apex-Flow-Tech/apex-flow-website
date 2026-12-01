@@ -784,7 +784,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clarityForm.reset();
       } finally {
         showStatus('var(--blue)', "Thanks, that's in. Taking you to the calendar to pick a time...");
-        window.location.href = 'https://calendly.com/flowapex40/30min';
+        window.location.href = 'https://calendly.com/hello-apexflowspace/30min';
         if (submitBtn) submitBtn.disabled = false;
         captcha.reset();
       }
