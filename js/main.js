@@ -349,6 +349,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const HUBSPOT_FORM_TOOLKIT = 'ec0ec2d0-d252-4bac-a26a-dbb115f8aef0';
   const HUBSPOT_FORM_CAREERS = '842b23fd-9386-4d40-80ca-0d0872265959';
 
+  // Website chat assistant (js/chat.js, backed by the Supabase Edge Function
+  // "chat"). Loaded from the same folder as this file so every page gets it.
+  (() => {
+    const me = document.querySelector('script[src*="js/main.js"]');
+    if (!me || document.querySelector('script[data-af-chat]')) return;
+    const s = document.createElement('script');
+    s.src = me.src.replace(/js\/main\.js(\?.*)?$/, 'js/chat.js$1');
+    s.defer = true;
+    s.dataset.afChat = '1';
+    document.body.appendChild(s);
+  })();
+
   // Click tracking: anonymous page views and link/button clicks go to the
   // Supabase project "apex-flow-analytics" (table public.click_events, London
   // region). No cookies, no names, emails or form answers. The publishable key
