@@ -8,9 +8,9 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const MODEL = Deno.env.get("CHAT_MODEL") ?? "claude-opus-5-5";
+const MODEL = Deno.env.get("CHAT_MODEL") ?? "claude-haiku-5-5";
 const PER_IP_PER_HOUR = Number(Deno.env.get("CHAT_PER_IP_PER_HOUR") ?? "30");
-const DAILY_LIMIT = Number(Deno.env.get("CHAT_DAILY_LIMIT") ?? "400");
+const DAILY_LIMIT = Number(Deno.env.get("CHAT_DAILY_LIMIT") ?? "100");
 const MAX_TURNS = 16;
 const MAX_CHARS = 1200;
 const ALLOWED_ORIGINS = new Set([
