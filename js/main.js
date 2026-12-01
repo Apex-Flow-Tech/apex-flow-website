@@ -349,6 +349,82 @@ document.addEventListener('DOMContentLoaded', () => {
   const HUBSPOT_FORM_TOOLKIT = 'ec0ec2d0-d252-4bac-a26a-dbb115f8aef0';
   const HUBSPOT_FORM_CAREERS = '842b23fd-9386-4d40-80ca-0d0872265959';
 
+  // Website chat assistant (js/chat.js, backed by the Supabase Edge Function
+  // "chat"). Loaded from the same folder as this file so every page gets it.
+  (() => {
+    const me = document.querySelector('script[src*="js/main.js"]');
+    if (!me || document.querySelector('script[data-af-chat]')) return;
+    const s = document.createElement('script');
+    s.src = me.src.replace(/js\/main\.js(\?.*)?$/, 'js/chat.js$1');
+    s.defer = true;
+    s.dataset.afChat = '1';
+    document.body.appendChild(s);
+  })();
+
+  // Click tracking: anonymous page views and link/button clicks go to the
+  // Supabase project "apex-flow-analytics" (table public.click_events, London
+  // region). No cookies, no names, emails or form answers. The publishable key
+  // can only insert rows; it cannot read them. The weekly marketing agent
+  // reads the table. Skipped when the visitor's browser sends Do Not Track or
+  // Global Privacy Control, and off the live domain.
+  const ANALYTICS_URL = 'https://cnoxbpgsicdllxuiglkt.supabase.co/rest/v1/click_events';
+  const ANALYTICS_KEY = 'sb_publishable_YvhDXxC4KMmmB6nFhFQVfQ_FkyNZjua';
+  (() => {
+    const optedOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    if (optedOut || !/(^|\.)apexflowspace\.com$/.test(location.hostname) || !window.fetch) return;
+    const cut = (s, n) => (s == null ? null : String(s).replace(/\s+/g, ' ').trim().slice(0, n) || null);
+    let sid = null;
+    try {
+      sid = sessionStorage.getItem('af-sid');
+      if (!sid) { sid = Math.random().toString(36).slice(2, 14); sessionStorage.setItem('af-sid', sid); }
+    } catch (e) { sid = null; }
+    const w = window.innerWidth;
+    const device = w < 768 ? 'mobile' : (w < 1100 ? 'tablet' : 'desktop');
+    const qs = new URLSearchParams(location.search);
+    let ref = null;
+    try { ref = document.referrer ? new URL(document.referrer).hostname : null; } catch (e) { ref = null; }
+    const base = {
+      page: cut(location.pathname, 300) || '/',
+      session_id: sid,
+      device,
+      referrer: cut(ref, 300),
+      utm_source: cut(qs.get('utm_source'), 100),
+      utm_medium: cut(qs.get('utm_medium'), 100),
+      utm_campaign: cut(qs.get('utm_campaign'), 100)
+    };
+    const send = (extra) => {
+      try {
+        fetch(ANALYTICS_URL, {
+          method: 'POST',
+          keepalive: true,
+          headers: { apikey: ANALYTICS_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify(Object.assign({}, base, extra))
+        }).catch(() => {});
+      } catch (e) { /* never block the visitor */ }
+    };
+    send({ event_type: 'page_view' });
+    const CTA_HREF = /clarity-session|contact\.html|toolkit|calendly\.com|mailto:|tel:|wa\.me|whatsapp/i;
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('a, button, [data-track]');
+      if (!el) return;
+      // Inside forms, only the submit button counts; typing and choices are never recorded.
+      if (el.closest('form') && !(el.type === 'submit')) return;
+      const href = el.getAttribute('href') || '';
+      let target = null;
+      if (href && !href.startsWith('#')) {
+        try { const u = new URL(href, location.href); target = u.origin === location.origin ? u.pathname : u.hostname + u.pathname; } catch (err) { target = null; }
+        if (/^mailto:|^tel:/i.test(href)) target = href.split(':')[0];
+      }
+      send({
+        event_type: 'click',
+        label: cut(el.dataset.track || el.getAttribute('aria-label') || el.textContent, 200),
+        target: cut(target, 500),
+        element_id: cut(el.id, 100),
+        is_cta: el.classList.contains('btn') || el.hasAttribute('data-track') || CTA_HREF.test(href)
+      });
+    }, { capture: true, passive: true });
+  })();
+
   // Reads and trims the first/last name boxes of a form. Salesforce and
   // HubSpot both take them as separate fields.
   function readName_(firstSelector, lastSelector) {
