@@ -27,6 +27,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   }
 
+  // Retainer billing switch (pricing page): monthly or yearly.
+  const billBtns = document.querySelectorAll('.bill-btn');
+  billBtns.forEach((b) => b.addEventListener('click', () => {
+    document.documentElement.classList.toggle('bill-yearly', b.dataset.bill === 'yearly');
+    billBtns.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  }));
+
   // Package builder (pricing page): team size plus extras add up to a live
   // estimate in the currency the visitor has chosen. Nothing is sent anywhere.
   const pb = document.querySelector('.pb');

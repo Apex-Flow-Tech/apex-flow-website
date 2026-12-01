@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261201c">
+<link rel="stylesheet" href="css/styles.css?v=20261201d">
 </head>
 <body>
 
@@ -108,6 +108,11 @@
         <button type="button" class="cur-btn" data-cur="ngn" aria-pressed="true">Nigeria (&#8358;)</button>
         <button type="button" class="cur-btn" data-cur="usd" aria-pressed="false">International (US$)</button>
       </div>
+      <div class="billing-switch" role="group" aria-label="Retainer billing">
+        <span class="billing-label">Retainers billed</span>
+        <button type="button" class="bill-btn" data-bill="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" class="bill-btn" data-bill="yearly" aria-pressed="false">Yearly <em>2 months free</em></button>
+      </div>
       <div class="plan-grid">
         <div class="pricing-card plan featured" id="launch-sprint">
           <h3 class="plan-title">Launch Sprint</h3>
@@ -136,7 +141,8 @@
         <div class="pricing-card plan" id="core-retainer">
           <h3 class="plan-title">Core Retainer</h3>
           <p class="plan-for">For a stable system that needs regular care</p>
-          <div class="plan-price">Custom quote <span>/ month</span></div>
+          <div class="plan-price">Custom quote <span data-monthly>/ month</span><span data-yearly>/ year</span></div>
+          <p class="plan-bill-note" data-yearly>Pay for 12 months upfront and get 2 of them free (about 17% off the monthly price).</p>
           <a href="contact.html" class="btn btn-primary btn-block">Get a Quote</a>
           <p class="plan-desc">For a system that's stable and just needs regular maintenance.</p>
           <h4 class="plan-includes">Core Retainer includes:</h4>
@@ -150,7 +156,8 @@
         <div class="pricing-card plan">
           <h3 class="plan-title">Priority Retainer</h3>
           <p class="plan-for">For growing teams adding new automations</p>
-          <div class="plan-price">Custom quote <span>/ month</span></div>
+          <div class="plan-price">Custom quote <span data-monthly>/ month</span><span data-yearly>/ year</span></div>
+          <p class="plan-bill-note" data-yearly>Pay for 12 months upfront and get 2 of them free (about 17% off the monthly price).</p>
           <a href="contact.html" class="btn btn-primary btn-block">Get a Quote</a>
           <p class="plan-desc">For growing teams shipping new automations and reporting regularly.</p>
           <h4 class="plan-includes">Everything in Core, plus:</h4>
@@ -191,18 +198,18 @@
             </div>
             <div class="pb-row">
               <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-              <span class="pb-text"><strong id="pb-integrations-label">Extra integrations</strong><span>Accounting, e-signature or another tool you use. <span data-ngn>&#8358;100,000 each</span><span data-usd>$1,000 each</span></span></span>
+              <span class="pb-text"><strong id="pb-integrations-label">Extra integrations</strong><span>Accounting, e-signature or another tool you use. <span data-ngn>&#8358;150,000 each</span><span data-usd>$1,500 each</span></span></span>
               <span class="pb-stepper" role="group" aria-labelledby="pb-integrations-label">
                 <button type="button" class="pb-step" data-step="-1" aria-label="Fewer extra integrations">&minus;</button>
-                <output id="pb-integrations" class="pb-count" data-price-ngn="100000" data-price-usd="1000" data-max="5" data-label="Extra integrations" aria-live="polite">0</output>
+                <output id="pb-integrations" class="pb-count" data-price-ngn="150000" data-price-usd="1500" data-max="5" data-label="Extra integrations" aria-live="polite">0</output>
                 <button type="button" class="pb-step" data-step="1" aria-label="More extra integrations">+</button>
               </span>
             </div>
             <label class="pb-row" for="pb-migration">
               <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span>
               <span class="pb-text"><strong>Large data migration</strong><span>Over 5,000 records, or moving from another CRM.</span></span>
-              <span class="pb-price"><span data-ngn>+&#8358;100,000</span><span data-usd>+$1,000</span></span>
-              <input type="checkbox" id="pb-migration" class="pb-input" data-price-ngn="100000" data-price-usd="1000" data-label="Large data migration"><span class="pb-switch" aria-hidden="true"></span>
+              <span class="pb-price"><span data-ngn>+&#8358;150,000</span><span data-usd>+$1,500</span></span>
+              <input type="checkbox" id="pb-migration" class="pb-input" data-price-ngn="150000" data-price-usd="1500" data-label="Large data migration"><span class="pb-switch" aria-hidden="true"></span>
             </label>
             <label class="pb-row" for="pb-reporting">
               <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
@@ -210,12 +217,15 @@
               <span class="pb-price"><span data-ngn>+&#8358;80,000</span><span data-usd>+$800</span></span>
               <input type="checkbox" id="pb-reporting" class="pb-input" data-price-ngn="80000" data-price-usd="800" data-label="Leadership reporting pack"><span class="pb-switch" aria-hidden="true"></span>
             </label>
-            <label class="pb-row" for="pb-training">
+            <div class="pb-row">
               <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
-              <span class="pb-text"><strong>Extra training day</strong><span>A further full day of team training after go-live.</span></span>
-              <span class="pb-price"><span data-ngn>+&#8358;60,000</span><span data-usd>+$600</span></span>
-              <input type="checkbox" id="pb-training" class="pb-input" data-price-ngn="60000" data-price-usd="600" data-label="Extra training day"><span class="pb-switch" aria-hidden="true"></span>
-            </label>
+              <span class="pb-text"><strong id="pb-training-label">Extra training sessions</strong><span>Two-hour live sessions after go-live, for new staff or new features. <span data-ngn>&#8358;25,000 each</span><span data-usd>$250 each</span></span></span>
+              <span class="pb-stepper" role="group" aria-labelledby="pb-training-label">
+                <button type="button" class="pb-step" data-step="-1" aria-label="Fewer extra training sessions">&minus;</button>
+                <output id="pb-training" class="pb-count" data-price-ngn="25000" data-price-usd="250" data-max="5" data-label="Extra training sessions" aria-live="polite">0</output>
+                <button type="button" class="pb-step" data-step="1" aria-label="More extra training sessions">+</button>
+              </span>
+            </div>
             <label class="pb-row pb-rush" for="pb-rush">
               <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
               <span class="pb-text"><strong>Rush delivery</strong><span>Live in about a week instead of one to three.</span></span>
@@ -323,6 +333,10 @@
           <p>Yes, both are normal work for us. Whether you're on HubSpot, Zoho, a legacy system, or nothing formal at all, the work starts the same way: map how your pipeline actually runs, then rebuild it properly on the platform that fits best. Migrating off an existing CRM is often more straightforward than migrating off spreadsheets, since the data's already structured somewhere.</p>
         </div>
         <div class="card">
+          <h3>Can I pay for a retainer yearly instead of monthly?</h3>
+          <p>Yes. Both retainers can be billed monthly or yearly. Pay for the year upfront and you get 2 months free, which is about 17% off. Monthly billing has no long-term commitment beyond your notice period.</p>
+        </div>
+        <div class="card">
           <h3>Is pricing in naira or dollars?</h3>
           <p>Nigeria-based clients are scoped and invoiced in naira, with no dollar line items and no exchange-rate surprises. Clients outside Nigeria, including the US, UK and Europe, are quoted and invoiced in US dollars. Use the switch above the plans to see the prices for your region.</p>
         </div>
@@ -417,7 +431,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://www.google.com/recaptcha/api.js"></script>
-<script src="js/main.js?v=20261201c"></script>
+<script src="js/main.js?v=20261201d"></script>
 <script src="js/motion.js?v=20260901"></script>
 </body>
 </html>
