@@ -27,6 +27,66 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   }
 
+  // Package builder (pricing page): team size plus extras add up to a live
+  // estimate in the currency the visitor has chosen. Nothing is sent anywhere.
+  const pb = document.querySelector('.pb');
+  if (pb) {
+    const totalEl = document.getElementById('pb-total');
+    const linesEl = document.getElementById('pb-lines');
+    const customEl = document.getElementById('pb-custom');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let shown = 0, anim;
+    const isUsd = () => document.documentElement.classList.contains('cur-usd');
+    const fmt = (n) => (isUsd() ? '$' : '\u20A6') + Math.round(n).toLocaleString('en-US');
+    const animateTo = (target) => {
+      cancelAnimationFrame(anim);
+      if (reduce) { shown = target; totalEl.textContent = fmt(target); return; }
+      const from = shown, start = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - start) / 450);
+        shown = from + (target - from) * (1 - Math.pow(1 - k, 3));
+        totalEl.textContent = fmt(shown);
+        if (k < 1) anim = requestAnimationFrame(step);
+      };
+      anim = requestAnimationFrame(step);
+    };
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const update = () => {
+      const cur = isUsd() ? 'priceUsd' : 'priceNgn';
+      const team = pb.querySelector('input[name="pb-team"]:checked');
+      const custom = team && team.dataset.custom === '1';
+      const lines = [];
+      let sum = custom ? 0 : Number(team.dataset[cur]);
+      if (!custom) lines.push([team.dataset.label, sum]);
+      pb.querySelectorAll('.pb-count').forEach((o) => {
+        const n = Number(o.value || o.textContent);
+        if (n > 0) { const v = n * Number(o.dataset[cur]); sum += v; lines.push([o.dataset.label + ' x' + n, v]); }
+      });
+      pb.querySelectorAll('.pb-input:not([data-pct])').forEach((c) => {
+        if (c.checked) { const v = Number(c.dataset[cur]); sum += v; lines.push([c.dataset.label, v]); }
+      });
+      const rush = pb.querySelector('.pb-input[data-pct]');
+      if (rush && rush.checked && !custom) { const v = sum * Number(rush.dataset.pct) / 100; lines.push([rush.dataset.label + ' (+' + rush.dataset.pct + '%)', v]); sum += v; }
+      customEl.hidden = !custom;
+      totalEl.parentElement.hidden = custom;
+      linesEl.innerHTML = custom ? '' : lines.map((l) => '<li><span>' + esc(l[0]) + '</span><span>' + fmt(l[1]) + '</span></li>').join('');
+      if (!custom) animateTo(sum);
+    };
+    pb.addEventListener('change', update);
+    pb.querySelectorAll('.pb-stepper').forEach((g) => {
+      const out = g.querySelector('.pb-count');
+      g.addEventListener('click', (e) => {
+        const b = e.target.closest('.pb-step'); if (!b) return;
+        const n = Math.max(0, Math.min(Number(out.dataset.max), Number(out.textContent) + Number(b.dataset.step)));
+        out.textContent = String(n); out.value = String(n);
+        update();
+      });
+    });
+    let lastCur = isUsd();
+    new MutationObserver(() => { if (isUsd() !== lastCur) { lastCur = isUsd(); shown = 0; update(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    update();
+  }
+
   // Header: hide the "Apex Flow" wordmark once the page scrolls down,
   // leaving the logo mark; it comes back as soon as the visitor is at the top.
   const onScrollBrand = () => document.documentElement.classList.toggle('is-scrolled', window.scrollY > 24);

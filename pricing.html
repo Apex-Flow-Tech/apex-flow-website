@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261130m">
+<link rel="stylesheet" href="css/styles.css?v=20261201c">
 </head>
 <body>
 
@@ -160,6 +160,78 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Direct line to your lead consultant</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="package-builder">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Build Your Package</span>
+        <h2>Pick what you need. Your estimate updates as you go.</h2>
+        <p>A starting point for your Launch Sprint. We confirm the exact price in writing after a free strategy call.</p>
+      </div>
+      <div class="pb">
+        <div class="pb-options">
+          <fieldset class="pb-team">
+            <legend>How many people will use the CRM?</legend>
+            <label><input type="radio" name="pb-team" value="small" data-price-ngn="350000" data-price-usd="3500" data-label="Launch Sprint, up to 5 users" checked><span>Up to 5</span></label>
+            <label><input type="radio" name="pb-team" value="mid" data-price-ngn="750000" data-price-usd="7500" data-label="Launch Sprint, 6 to 15 users"><span>6 to 15</span></label>
+            <label><input type="radio" name="pb-team" value="large" data-custom="1" data-label="Launch Sprint, 16 users or more"><span>16 or more</span></label>
+          </fieldset>
+          <div class="pb-list">
+            <div class="pb-row">
+              <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>
+              <span class="pb-text"><strong id="pb-pipelines-label">Extra pipelines or branches</strong><span>Another sales team, office or business unit. <span data-ngn>&#8358;75,000 each</span><span data-usd>$750 each</span></span></span>
+              <span class="pb-stepper" role="group" aria-labelledby="pb-pipelines-label">
+                <button type="button" class="pb-step" data-step="-1" aria-label="Fewer extra pipelines or branches">&minus;</button>
+                <output id="pb-pipelines" class="pb-count" data-price-ngn="75000" data-price-usd="750" data-max="5" data-label="Extra pipelines or branches" aria-live="polite">0</output>
+                <button type="button" class="pb-step" data-step="1" aria-label="More extra pipelines or branches">+</button>
+              </span>
+            </div>
+            <div class="pb-row">
+              <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+              <span class="pb-text"><strong id="pb-integrations-label">Extra integrations</strong><span>Accounting, e-signature or another tool you use. <span data-ngn>&#8358;100,000 each</span><span data-usd>$1,000 each</span></span></span>
+              <span class="pb-stepper" role="group" aria-labelledby="pb-integrations-label">
+                <button type="button" class="pb-step" data-step="-1" aria-label="Fewer extra integrations">&minus;</button>
+                <output id="pb-integrations" class="pb-count" data-price-ngn="100000" data-price-usd="1000" data-max="5" data-label="Extra integrations" aria-live="polite">0</output>
+                <button type="button" class="pb-step" data-step="1" aria-label="More extra integrations">+</button>
+              </span>
+            </div>
+            <label class="pb-row" for="pb-migration">
+              <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span>
+              <span class="pb-text"><strong>Large data migration</strong><span>Over 5,000 records, or moving from another CRM.</span></span>
+              <span class="pb-price"><span data-ngn>+&#8358;100,000</span><span data-usd>+$1,000</span></span>
+              <input type="checkbox" id="pb-migration" class="pb-input" data-price-ngn="100000" data-price-usd="1000" data-label="Large data migration"><span class="pb-switch" aria-hidden="true"></span>
+            </label>
+            <label class="pb-row" for="pb-reporting">
+              <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+              <span class="pb-text"><strong>Leadership reporting pack</strong><span>Dashboards by source, branch and team for the MD.</span></span>
+              <span class="pb-price"><span data-ngn>+&#8358;80,000</span><span data-usd>+$800</span></span>
+              <input type="checkbox" id="pb-reporting" class="pb-input" data-price-ngn="80000" data-price-usd="800" data-label="Leadership reporting pack"><span class="pb-switch" aria-hidden="true"></span>
+            </label>
+            <label class="pb-row" for="pb-training">
+              <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+              <span class="pb-text"><strong>Extra training day</strong><span>A further full day of team training after go-live.</span></span>
+              <span class="pb-price"><span data-ngn>+&#8358;60,000</span><span data-usd>+$600</span></span>
+              <input type="checkbox" id="pb-training" class="pb-input" data-price-ngn="60000" data-price-usd="600" data-label="Extra training day"><span class="pb-switch" aria-hidden="true"></span>
+            </label>
+            <label class="pb-row pb-rush" for="pb-rush">
+              <span class="pb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+              <span class="pb-text"><strong>Rush delivery</strong><span>Live in about a week instead of one to three.</span></span>
+              <span class="pb-price">+20%</span>
+              <input type="checkbox" id="pb-rush" class="pb-input" data-pct="20" data-label="Rush delivery"><span class="pb-switch" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+        <aside class="pb-summary" aria-labelledby="pb-summary-title">
+          <h3 id="pb-summary-title">Your estimate</h3>
+          <p class="pb-total" aria-live="polite"><small>From</small> <strong id="pb-total">&#8358;350,000</strong></p>
+          <p class="pb-custom" id="pb-custom" hidden>For 16 users or more we scope your build on a call and send a fixed quote.</p>
+          <ul class="pb-lines" id="pb-lines"></ul>
+          <a href="contact.html" class="btn btn-primary btn-block" data-track="Package builder: Book a Strategy Call">Book a Strategy Call</a>
+          <p class="pb-note">An estimate, not a quote. CRM licences are paid to the platform directly. Discounts for non-profits, bundles, upfront payment and referrals come off this.</p>
+        </aside>
       </div>
     </div>
   </section>
@@ -345,7 +417,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://www.google.com/recaptcha/api.js"></script>
-<script src="js/main.js?v=20261201b"></script>
+<script src="js/main.js?v=20261201c"></script>
 <script src="js/motion.js?v=20260901"></script>
 </body>
 </html>
